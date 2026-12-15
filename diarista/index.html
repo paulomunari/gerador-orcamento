@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento para Diarista grátis em PDF com Pix</title>
+<meta name="description" content="Modelo de orçamento para diarista: monte o orçamento de faxina, limpeza pós-obra e serviços avulsos, por diária, hora ou metro quadrado.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://paulomunari.com.br/gerador-orcamento/diarista/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Orçamento para Diarista grátis em PDF com Pix">
+<meta property="og:description" content="Modelo de orçamento para diarista: monte o orçamento de faxina, limpeza pós-obra e serviços avulsos, por diária, hora ou metro quadrado.">
+<meta property="og:url" content="https://paulomunari.com.br/gerador-orcamento/diarista/">
+<meta property="og:image" content="https://paulomunari.com.br/gerador-orcamento/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gerador de Orçamento: PDF, Pix e WhatsApp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Paulo Munari">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>
+  // aplica o tema antes de desenhar a página, para não piscar
+  try { const c = JSON.parse(localStorage.getItem('orc.cfg') || '{}'), t = c.tema || 'auto';
+    document.documentElement.dataset.tema = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro') : t;
+    if (c.cor) document.documentElement.style.setProperty('--cor', c.cor); } catch (e) {}
+</script>
+<script src="../vendor/qrcode.min.js"></script>
+<link rel="stylesheet" href="../css/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Orçamento para Diarista grátis em PDF com Pix","url":"https://paulomunari.com.br/gerador-orcamento/diarista/","description":"Modelo de orçamento para diarista: monte o orçamento de faxina, limpeza pós-obra e serviços avulsos, por diária, hora ou metro quadrado.","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Paulo Munari","url":"https://paulomunari.com.br/"}}</script>
+</head>
+<body>
+<header>
+  <h1><img src="../logo.svg" alt="" width="30" height="30"><span>Orçamento</span><span class="g1">&nbsp;para diarista</span></h1>
+  <span class="salvo" id="salvo" aria-live="polite">✓ Salvo</span>
+  <button id="btnInstalar" class="ico" title="Instalar como app" aria-label="Instalar como app" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></button>
+  <button id="btnHist" title="Orçamentos salvos" aria-label="Orçamentos salvos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="txt"> Histórico</span></button>
+  <button id="btnNovo" title="Novo orçamento" aria-label="Novo orçamento"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="txt"> Novo</span></button>
+  <button id="btnTema" class="ico" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+
+<main class="wrap" id="wrap" data-vista="form">
+  <div class="painel">
+    <details open data-sec="empresa"><summary>Sua empresa</summary><div class="corpo">
+      <label>Nome ou razão social</label><input id="eNome" data-cfg>
+      <div class="lin">
+        <div><label>CPF/CNPJ</label><input id="eDoc" data-cfg data-mask="doc" inputmode="numeric" aria-describedby="eDocAviso"><div class="aviso" id="eDocAviso"></div></div>
+        <div><label>Telefone</label><input id="eTel" data-cfg data-mask="tel" inputmode="tel"></div>
+      </div>
+      <label>E-mail / endereço</label><textarea id="eEnd" data-cfg></textarea>
+      <label>Logo</label>
+      <div class="logo-zona" id="logoZona" tabindex="0" role="button" aria-label="Escolher ou arrastar o logo">
+        <img id="logoPrev" alt="Logo atual" hidden>
+        <div id="logoVazio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><b>Arraste o logo aqui</b>ou clique para escolher · também aceita colar (Ctrl+V)</div>
+        <button id="tiraLogo" class="ico logo-x" title="Remover logo" aria-label="Remover logo" hidden>✕</button>
+      </div>
+      <input type="file" id="eLogo" accept="image/*" hidden>
+      <div class="dica">Estes dados ficam salvos e são usados em todos os orçamentos.</div>
+    </div></details>
+
+    <details open data-sec="cliente"><summary>Cliente</summary><div class="corpo">
+      <label>Nome</label><input id="cNome" list="listaClientes">
+      <datalist id="listaClientes"></datalist>
+      <div class="lin">
+        <div><label>CPF/CNPJ</label><input id="cDoc" data-mask="doc" inputmode="numeric" aria-describedby="cDocAviso"><div class="aviso" id="cDocAviso"></div></div>
+        <div><label>WhatsApp</label><input id="cTel" data-mask="tel" inputmode="tel"></div>
+      </div>
+      <label>Endereço / contato</label><textarea id="cEnd"></textarea>
+    </div></details>
+
+    <details open data-sec="itens"><summary>Itens</summary><div class="corpo">
+      <div class="cabitens"><span></span><span>Descrição</span><span>Unid.</span><span>Qtd</span><span>Valor (R$)</span><span></span></div>
+      <div id="itens"></div>
+      <datalist id="catalogo"></datalist>
+      <datalist id="unidades"><option>un</option><option>h</option><option>dia</option><option>m</option><option>m²</option><option>m³</option><option>kg</option><option>cx</option><option>serv.</option></datalist>
+      <button id="addItem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Item</button>
+      <button id="btnCatalogo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg> Catálogo</button>
+      <button id="btnExemplos" hidden></button>
+      <div class="dica">Arraste pela alça ⠿ para reordenar. No menu ⋯ de cada item: detalhe, duplicar e salvar no catálogo.</div>
+      <div class="lin" style="margin-top:6px">
+        <div><label>Desconto</label>
+          <div style="display:flex;gap:6px"><input id="oDesc" data-money style="flex:1"><select id="oDescTipo" style="width:64px"><option value="R$">R$</option><option value="%">%</option></select></div></div>
+        <div><label>Frete / outros (R$)</label><input id="oExtra" data-money></div>
+      </div>
+    </div></details>
+
+    <details open data-sec="orc"><summary>Orçamento<span id="pilStatus" class="pil-sum"></span></summary><div class="corpo">
+      <div class="lin3">
+        <div><label>Número</label><input id="oNum"></div>
+        <div><label>Data</label><input id="oData" type="date"></div>
+        <div><label>Validade (dias)</label><input id="oVal" type="number" min="0"></div>
+      </div>
+      <div class="rot-sec" id="rotStatus">Situação</div>
+      <div class="chips" id="chStatus" data-sel="oStatus" role="radiogroup" aria-labelledby="rotStatus"></div>
+      <select id="oStatus" hidden><option>Rascunho</option><option>Enviado</option><option>Aprovado</option><option>Pago</option><option>Recusado</option></select>
+      <div class="aviso" id="vencAviso"></div>
+      <div class="rot-sec">Recibos</div>
+      <div id="listaRecibos"></div>
+      <button id="btnRecibo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l2.5-2 2.5 2 2-2 2 2 2.5-2 2.5 2V3zM9 8h6M9 12h6"/></svg> Gerar recibo</button>
+      <label>Condições / observações</label><textarea id="oObs" rows="3"></textarea>
+      <button id="salvaObs" style="margin-top:6px;font-size:12px">Usar estas condições como padrão</button>
+    </div></details>
+
+    <details data-sec="pix"><summary>Pix</summary><div class="corpo">
+      <div class="lin">
+        <div><label>Tipo de chave</label>
+          <select id="pTipo" data-cfg><option value="doc">CPF/CNPJ</option><option value="tel">Telefone</option><option value="email">E-mail</option><option value="alea">Aleatória</option></select></div>
+        <div><label>Chave</label><input id="pChave" data-cfg></div>
+      </div>
+      <div class="lin">
+        <div><label>Nome do recebedor</label><input id="pNome" data-cfg placeholder="igual à empresa"></div>
+        <div><label>Cidade</label><input id="pCid" data-cfg></div>
+      </div>
+      <div class="dica">Deixe a chave vazia para não mostrar o QR Code. Confira o QR com o app do seu banco antes de enviar.</div>
+    </div></details>
+
+    <details data-sec="aparencia"><summary>Aparência e dados</summary><div class="corpo">
+      <label>Tema</label>
+      <div class="seg" id="segTema"><button data-t="auto">Automático</button><button data-t="claro">Claro</button><button data-t="escuro">Escuro</button></div>
+      <label>Cor do documento</label>
+      <div class="cores" id="cores"></div>
+      <label class="chk"><input type="checkbox" id="optExtenso"> Mostrar total por extenso</label>
+      <label class="chk"><input type="checkbox" id="optSelo"> Carimbar situação no documento (Aprovado, Pago ou Recusado)</label>
+      <label class="chk"><input type="checkbox" id="optAssin"> Mostrar linhas de assinatura</label>
+      <label>Aplicativo</label>
+      <div class="acoes"><button id="btnInstalar2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg> Instalar como app</button></div>
+      <div class="dica" id="dicaApp">Funciona sem internet depois de aberto uma vez. Instalado, abre direto da tela inicial.</div>
+      <label>Backup</label>
+      <div class="acoes"><button id="exportar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg> Exportar dados</button><button id="importar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg> Importar</button><input type="file" id="arqImport" accept=".json" hidden></div>
+      <div class="dica">Tudo fica só neste navegador. Exporte de vez em quando para não perder.</div>
+    </div></details>
+
+    <div class="acoes barra">
+      <button class="pri" id="btnPdf" style="flex:1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg> <span id="txtPdf">Baixar PDF</span></button>
+      <button id="btnZap">WhatsApp</button>
+      <button id="btnPixCopia" title="Copiar Pix copia e cola">Copiar Pix</button>
+    </div>
+    <footer class="rodape noprint">
+      © 2026 <a href="https://paulomunari.com.br/">Paulo Munari</a> · <a href="https://github.com/paulomunari/gerador-orcamento/blob/main/LICENSE">Licença MIT</a> · <a href="https://github.com/paulomunari/gerador-orcamento">Código no GitHub</a><br>
+      <a href="#" id="lnkTutorial">Como usar</a> · <a href="#" id="lnkAtalhos" class="so-desktop">Atalhos de teclado</a>
+    </footer>
+  </div>
+
+  <div class="doccol">
+    <div class="docabas noprint" id="docAbas" role="group" aria-label="Documento mostrado" hidden></div>
+    <div class="docbox" id="docbox"><div class="doc" id="doc" role="region" aria-label="Pré-visualização do orçamento"></div></div>
+  </div>
+</main>
+
+<!--seo-->
+<section class="seo noprint" id="seo">
+  <h2>Como fazer um orçamento de diarista</h2>
+  <p>Monte o orçamento de faxina, limpeza pós-obra e serviços avulsos, por diária, hora ou metro quadrado. Os itens de exemplo já aparecem no orçamento: ajuste os preços para a sua região e baixe o PDF ou envie pelo WhatsApp.</p>
+  <ul><li>Deixe claro se os produtos de limpeza estão incluídos.</li><li>Use valor por m² para limpeza pós-obra.</li><li>Informe o horário de início e término nas condições.</li></ul>
+  <p>Seus dados ficam salvos só neste aparelho, sem cadastro, e o app funciona até sem internet.</p>
+  <h3>Outras profissões</h3>
+  <ul class="prof"><li><a href="../">Gerador geral</a></li><li><a href="../eletricista/">Orçamento para eletricista</a></li><li><a href="../encanador/">Orçamento para encanador</a></li><li><a href="../pintor/">Orçamento para pintor</a></li><li><a href="../pedreiro/">Orçamento para pedreiro</a></li><li><a href="../marceneiro/">Orçamento para marceneiro</a></li><li><a href="../diarista/" aria-current="page">Orçamento para diarista</a></li></ul>
+  <h3>Perguntas frequentes</h3>
+  <p><b>O gerador de orçamento é grátis mesmo?</b> Sim. Não tem plano pago, limite de orçamentos nem marca d'água, e não pede cadastro.</p>
+  <p><b>Dá para fazer orçamento pelo celular?</b> Dá. Abra o site no navegador do celular, preencha os itens e envie o PDF ou o resumo pelo WhatsApp. Se quiser, instale como app.</p>
+  <p><b>Como colocar o Pix no orçamento?</b> Cadastre sua chave na seção Pix. O orçamento passa a ter o QR Code e o código copia e cola, já com o valor total.</p>
+</section>
+<!--/seo-->
+
+<nav class="abas" role="tablist" aria-label="Alternar entre edição e visualização">
+  <button role="tab" data-vista="form" aria-selected="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Editar</button>
+  <button role="tab" data-vista="doc" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>Visualizar</button>
+</nav>
+
+<dialog id="dlgHist" aria-labelledby="tHist">
+  <div class="dlgcab"><h2 id="tHist">Orçamentos salvos</h2><input id="busca" type="search" placeholder="Buscar cliente ou nº" aria-label="Buscar orçamento" style="width:200px"><button id="fechaHist" class="ico" aria-label="Fechar">✕</button></div>
+  <div class="resumo" id="resumo"></div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por situação"></div>
+  <div class="dica dica-hist">O cliente respondeu? Mude a situação na lista. Ele pagou? Clique em <b>Recibo</b> para registrar o valor e enviar o comprovante.</div>
+  <div class="lista" id="lista"></div>
+</dialog>
+
+<dialog id="dlgMsg" aria-labelledby="tMsg">
+  <div class="dlgcab"><h2 id="tMsg"></h2></div>
+  <div class="dlgcorpo"><div id="msgTxt"></div><textarea id="msgCampo" readonly hidden aria-label="Conteúdo para copiar"></textarea></div>
+  <div class="dlgrod"><button id="msgNao">Cancelar</button><button id="msgSim" class="pri">OK</button></div>
+</dialog>
+
+<div class="menu-item" id="menuItem" role="menu" hidden>
+  <button role="menuitem" data-op="det">Adicionar detalhe</button>
+  <button role="menuitem" data-op="dup">Duplicar</button>
+  <button role="menuitem" data-op="cima">Mover para cima</button>
+  <button role="menuitem" data-op="baixo">Mover para baixo</button>
+  <button role="menuitem" data-op="cat">Salvar no catálogo</button>
+  <button role="menuitem" data-op="del" class="txt-perigo">Remover</button>
+</div>
+
+<dialog id="dlgCat" aria-labelledby="tCat">
+  <div class="dlgcab"><h2 id="tCat">Catálogo de itens</h2><input id="buscaCat" type="search" placeholder="Buscar" aria-label="Buscar no catálogo" style="width:180px"><button id="fechaCat" class="ico" aria-label="Fechar">✕</button></div>
+  <form class="cat-novo" id="formCat">
+    <input id="catD" placeholder="Descrição" aria-label="Descrição" required>
+    <input id="catU" placeholder="un" aria-label="Unidade" list="unidades">
+    <input id="catV" placeholder="R$ 0,00" aria-label="Valor" inputmode="decimal">
+    <button class="pri">Adicionar</button>
+  </form>
+  <div class="lista" id="listaCat"></div>
+  <div class="dlgrod"><span class="dica" style="margin:0;flex:1">Toque num item para colocá-lo no orçamento.</span></div>
+</dialog>
+
+<dialog id="dlgRecibo" aria-labelledby="tRecibo">
+  <form id="formRecibo" novalidate>
+    <div class="dlgcab"><h2 id="tRecibo">Gerar recibo</h2><button type="button" id="fechaRecibo" class="ico" aria-label="Fechar">✕</button></div>
+    <div class="dlgcorpo">
+      <label for="rValor">Valor recebido (R$)</label>
+      <div class="rec-linha"><input id="rValor" inputmode="decimal" aria-describedby="rAviso"><button type="button" id="rMeio">50%</button><button type="button" id="rTudo">Total</button></div>
+      <div class="aviso" id="rAviso" role="alert"></div>
+      <div class="rot-sec" id="rotForma">Forma de pagamento</div>
+      <div class="chips" id="chForma" data-sel="rForma" role="radiogroup" aria-labelledby="rotForma"></div>
+      <select id="rForma" hidden></select>
+      <label for="rData">Data</label><input id="rData" type="date">
+      <div class="dica">Com o valor total, o orçamento passa para Pago. Com uma parte, fica Aprovado e mostra o saldo.</div>
+    </div>
+    <div class="dlgrod"><button class="pri">Gerar recibo</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgTut" aria-labelledby="tTut">
+  <div class="dlgcab"><h2 id="tTut">Bem-vindo!</h2><span class="dica" id="tutPasso" style="margin:0"></span></div>
+  <div class="dlgcorpo tut" id="tutCorpo"></div>
+  <div class="dlgrod"><button id="tutPular">Pular</button><span style="flex:1"></span><button id="tutVoltar">Voltar</button><button id="tutProx" class="pri">Próximo</button></div>
+</dialog>
+
+<dialog id="dlgAtalhos" aria-labelledby="tAtalhos">
+  <div class="dlgcab"><h2 id="tAtalhos">Atalhos de teclado</h2><button class="ico" aria-label="Fechar" onclick="this.closest('dialog').close()">✕</button></div>
+  <div class="dlgcorpo"><table class="atalhos">
+    <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Baixar PDF</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>N</kbd></td><td>Novo orçamento</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>I</kbd></td><td>Novo item</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>H</kbd></td><td>Histórico</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>K</kbd></td><td>Catálogo</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>R</kbd></td><td>Gerar recibo</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>T</kbd></td><td>Alternar tema</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Próximo campo do item; no valor, cria outro item</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Mostrar estes atalhos</td></tr>
+  </table></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button id="toastAcao" hidden></button></div>
+
+<script>window.PROFISSAO = {"nome":"diarista","itens":[{"d":"Faxina completa","u":"dia","q":1,"v":200},{"d":"Limpeza pós-obra","u":"m²","q":1,"v":8},{"d":"Passar roupa","u":"h","q":1,"v":35},{"d":"Limpeza de vidros","u":"serv.","q":1,"v":80}]};</script>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

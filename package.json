@@ -1,0 +1,6 @@
+{
+  "name": "gerador-orcamento",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "paginas": "node tools/gerar-paginas.mjs" }
+}
