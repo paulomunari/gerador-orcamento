@@ -1,4 +1,4 @@
-import { esc, brl, so, semAcento, num, fmtNum, isoLocal, dataBR as dataBRiso, somaDias, MASK, docValido, totais as calcTotais, STATUS, recebido, saldo, situacao, resumo, extenso, chavePix as normalizaChave, pixPayload as montaPix } from './util.js';
+import { esc, brl, so, ehCNPJ, semAcento, num, fmtNum, isoLocal, dataBR as dataBRiso, somaDias, MASK, docValido, totais as calcTotais, STATUS, recebido, saldo, situacao, resumo, extenso, chavePix as normalizaChave, pixPayload as montaPix } from './util.js';
 
 const $ = id => document.getElementById(id);
 const hojeISO = () => isoLocal(new Date());
@@ -87,7 +87,7 @@ const validadeISO = () => somaDias(atual.data || hojeISO(), atual.validade);
 const empresaHtml = e => `<div class="emp">
         ${cfg.logo ? `<img src="${cfg.logo}" alt="">` : ''}
         <h3>${esc(e.eNome || 'Sua empresa')}</h3>
-        <div class="muted">${esc([e.eDoc && (so(e.eDoc).length > 11 ? 'CNPJ ' : 'CPF ') + e.eDoc, e.eTel, e.eEnd].filter(Boolean).join('\n'))}</div>
+        <div class="muted">${esc([e.eDoc && (ehCNPJ(e.eDoc) ? 'CNPJ ' : 'CPF ') + e.eDoc, e.eTel, e.eEnd].filter(Boolean).join('\n'))}</div>
       </div>`;
 const COR_SELO = { Aprovado: '#0e9f6e', Pago: '#0e9f6e', Recusado: '#dc2626' };
 // Gerar o QR é a parte mais pesada do desenho: só refaz quando o código Pix muda.
@@ -153,7 +153,7 @@ function renderRecibo(r) {
   const e = cfg.campos, o = atual, total = totais().total, itens = o.itens.filter(it => it.d);
   const soma = (o.recibos || []).filter(x => x.n <= r.n).reduce((s, x) => s + x.valor, 0);
   const resta = Math.max(0, Math.round((total - soma) * 100) / 100);
-  const docCli = o.cDoc ? `, ${so(o.cDoc).length > 11 ? 'CNPJ' : 'CPF'} ${esc(o.cDoc)},` : '';
+  const docCli = o.cDoc ? `, ${ehCNPJ(o.cDoc) ? 'CNPJ' : 'CPF'} ${esc(o.cDoc)},` : '';
   $('doc').innerHTML = `
     <div class="cab">
       ${empresaHtml(e)}
@@ -308,7 +308,7 @@ function listas() {
 
 function atualizar() { salvar(); render(); mostraLogo(); }
 
-document.querySelectorAll('[data-mask]').forEach(el => el.addEventListener('input', () => { el.value = MASK[el.dataset.mask](el.value); }));
+document.querySelectorAll('[data-mask]').forEach(el => el.addEventListener('input', () => { const v = MASK[el.dataset.mask](el.value); if (v !== el.value) el.value = v; }));
 document.querySelectorAll('[data-cfg]').forEach(el => el.addEventListener('input', () => { cfg.campos[el.id] = el.value; atualizar(); }));
 for (const [id, k] of Object.entries(CAMPOS_ORC)) $(id).addEventListener('input', () => { atual[k] = $(id).value; atualizar(); });
 ['oDesc', 'oExtra'].forEach(id => {

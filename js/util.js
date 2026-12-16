@@ -4,6 +4,12 @@
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const brl = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const so = s => String(s ?? '').replace(/\D/g, '');
+/** CPF/CNPJ sem pontuação. O CNPJ novo aceita letras nas 12 primeiras posições; os 2 dígitos finais são sempre números. */
+export function soDoc(s) {
+  const d = String(s ?? '').toUpperCase().replace(/^\s*((CPF|CNPJ)[\s:/]+)+/, '').replace(/[^0-9A-Z]/g, '');
+  return d.slice(0, 12) + so(d.slice(12));
+}
+export const ehCNPJ = s => { const d = soDoc(s); return d.length > 11 || /[A-Z]/.test(d); };
 export const semAcento = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim();
 
 /** Lê número no padrão brasileiro: "1.234,56", "1234.56", "1.000" (mil), "R$ 10". */
@@ -23,10 +29,10 @@ export function somaDias(iso, dias) { const d = new Date(iso + 'T12:00'); d.setD
 // ---------- Máscaras ----------
 export const MASK = {
   doc: v => {
-    const d = so(v).slice(0, 14);
-    return d.length <= 11
+    const d = soDoc(v).slice(0, 14);
+    return !ehCNPJ(d)
       ? d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2')
-      : d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2');
+      : d.replace(/^(.{2})(.)/, '$1.$2').replace(/^(.{6})(.)/, '$1.$2').replace(/^(.{10})(.)/, '$1/$2').replace(/^(.{15})(.)/, '$1-$2');
   },
   tel: v => {
     const d = so(v).slice(0, 11);
@@ -38,10 +44,11 @@ export const MASK = {
 
 /** Confere os dígitos verificadores. Retorna null se ainda incompleto, true/false se completo. */
 export function docValido(v) {
-  const d = so(v);
-  if (d.length !== 11 && d.length !== 14) return null;
+  const d = soDoc(v);
+  if (d.length !== 14 && (d.length !== 11 || ehCNPJ(d))) return null;
   if (/^(\d)\1+$/.test(d)) return false;
-  const dv = (base, pesos) => { const r = base.split('').reduce((s, n, i) => s + +n * pesos[i], 0) % 11; return r < 2 ? 0 : 11 - r; };
+  // Cada letra vale o código ASCII menos 48 (A = 17, B = 18...); para os números, dá o próprio número.
+  const dv = (base, pesos) => { const r = base.split('').reduce((s, n, i) => s + (n.charCodeAt(0) - 48) * pesos[i], 0) % 11; return r < 2 ? 0 : 11 - r; };
   if (d.length === 11) {
     const p1 = [10, 9, 8, 7, 6, 5, 4, 3, 2], p2 = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
     // CPF usa a mesma regra de resto, com 0 quando o resto é menor que 2
@@ -125,7 +132,7 @@ export function crc16(s) {
 export function chavePix(chave, tipo) {
   const k = String(chave ?? '').trim();
   if (!k) return '';
-  if (tipo === 'doc') return so(k);
+  if (tipo === 'doc') return soDoc(k);
   if (tipo === 'tel') { const d = so(k); return '+' + (d.length > 11 ? d : '55' + d); }
   if (tipo === 'email') return k.toLowerCase();
   return k;

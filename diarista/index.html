@@ -51,7 +51,7 @@
     <details open data-sec="empresa"><summary>Sua empresa</summary><div class="corpo">
       <label>Nome ou razão social</label><input id="eNome" data-cfg>
       <div class="lin">
-        <div><label>CPF/CNPJ</label><input id="eDoc" data-cfg data-mask="doc" inputmode="numeric" aria-describedby="eDocAviso"><div class="aviso" id="eDocAviso"></div></div>
+        <div><label>CPF/CNPJ</label><input id="eDoc" data-cfg data-mask="doc" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="eDocAviso"><div class="aviso" id="eDocAviso"></div></div>
         <div><label>Telefone</label><input id="eTel" data-cfg data-mask="tel" inputmode="tel"></div>
       </div>
       <label>E-mail / endereço</label><textarea id="eEnd" data-cfg></textarea>
@@ -69,7 +69,7 @@
       <label>Nome</label><input id="cNome" list="listaClientes">
       <datalist id="listaClientes"></datalist>
       <div class="lin">
-        <div><label>CPF/CNPJ</label><input id="cDoc" data-mask="doc" inputmode="numeric" aria-describedby="cDocAviso"><div class="aviso" id="cDocAviso"></div></div>
+        <div><label>CPF/CNPJ</label><input id="cDoc" data-mask="doc" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="cDocAviso"><div class="aviso" id="cDocAviso"></div></div>
         <div><label>WhatsApp</label><input id="cTel" data-mask="tel" inputmode="tel"></div>
       </div>
       <label>Endereço / contato</label><textarea id="cEnd"></textarea>

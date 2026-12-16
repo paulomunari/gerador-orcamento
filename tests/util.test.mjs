@@ -1,7 +1,7 @@
 // Rodar com: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { num, fmtNum, MASK, docValido, totais, recebido, saldo, situacao, resumo, extenso, crc16, chavePix, pixPayload, somaDias, dataBR, semAcento } from '../js/util.js';
+import { num, fmtNum, MASK, docValido, ehCNPJ, totais, recebido, saldo, situacao, resumo, extenso, crc16, chavePix, pixPayload, somaDias, dataBR, semAcento } from '../js/util.js';
 
 test('num lê valores no padrão brasileiro', () => {
   assert.equal(num('1.234,56'), 1234.56);
@@ -36,6 +36,27 @@ test('validação de CPF e CNPJ', () => {
   assert.equal(docValido('11.222.333/0001-81'), true);
   assert.equal(docValido('11.222.333/0001-80'), false);
   assert.equal(docValido('123'), null);
+});
+
+test('CNPJ novo, com letras', () => {
+  // 12.ABC.345/01DE-35 é o exemplo divulgado pela Receita Federal
+  assert.equal(docValido('12.ABC.345/01DE-35'), true);
+  assert.equal(docValido('12abc34501de35'), true);
+  assert.equal(docValido('12.ABC.345/01DE-36'), false);
+  assert.equal(docValido('12.ABD.345/01DE-35'), false);
+  assert.equal(docValido('12.ABC.345/01D'), null);
+  assert.equal(MASK.doc('12abc34501de35'), '12.ABC.345/01DE-35');
+  assert.equal(MASK.doc('CNPJ: 12.abc.345/01de-35'), '12.ABC.345/01DE-35');
+  assert.equal(MASK.doc('12.3A'), '12.3A');
+  assert.equal(MASK.doc('12ABC34501DEX3Y59'), '12.ABC.345/01DE-35');
+  assert.equal(ehCNPJ('12.ABC'), true);
+  assert.equal(ehCNPJ('123.456.789-09'), false);
+  assert.equal(chavePix('12.abc.345/01de-35', 'doc'), '12ABC34501DE35');
+  // digitando tecla por tecla, como no campo
+  const digita = t => [...t].reduce((v, c) => MASK.doc(v + c), '');
+  for (const t of ['12ABC34501DE35', 'CNPJ3450AB0135', 'CPFAB345000135']) assert.equal(digita(t).replace(/[./-]/g, ''), t);
+  assert.equal(digita('12345678909'), '123.456.789-09');
+  assert.equal(digita('11222333000181'), '11.222.333/0001-81');
 });
 
 test('totais com desconto em R$ e em %', () => {
