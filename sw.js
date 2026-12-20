@@ -1,6 +1,6 @@
 // Guarda os arquivos do app para funcionar sem internet.
 // Ao publicar mudanças, aumente a versão para os aparelhos baixarem a nova.
-const VERSAO = 'orcamento-v2';
+const VERSAO = 'orcamento-v3';
 const ARQUIVOS = [
   './',
   './index.html',

@@ -49,7 +49,7 @@ writeFileSync('index.html', base);
 // 2) Uma página por profissão
 for (const p of PROFISSOES) {
   const url = `${BASE}${p.slug}/`;
-  const titulo = `Orçamento para ${p.titulo} grátis em PDF com Pix`;
+  const nome = `Orçamento para ${p.titulo} grátis com Pix`, titulo = `${nome} | Paulo Munari`;
   const desc = `Modelo de orçamento para ${p.nome}: ${p.intro.charAt(0).toLowerCase() + p.intro.slice(1)}`.slice(0, 158);
   let h = base
     .replace(/(href|src)="(?!https?:|#|data:|\/|mailto:)([^"]+)"/g, (m, attr, v) => `${attr}="../${v}"`)
@@ -70,7 +70,7 @@ for (const p of PROFISSOES) {
   <h3>`)
     .replace('<h3>Modelos prontos por profissão</h3>', '<h3>Outras profissões</h3>')
     .replace('<script type="module"', `<script>window.PROFISSAO = ${JSON.stringify({ nome: p.nome, itens: p.itens.map(([d, u, v]) => ({ d, u, q: 1, v })) })};</script>\n<script type="module"`);
-  h = trocaLd(h, jsonLd(url, titulo, desc));
+  h = trocaLd(h, jsonLd(url, nome, desc));
   mkdirSync(p.slug, { recursive: true });
   writeFileSync(`${p.slug}/index.html`, h);
 }

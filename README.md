@@ -44,7 +44,7 @@ Site estático, sem etapa de build. Para rodar localmente, sirva a pasta (por ex
 
 ## Licença
 
-[MIT](LICENSE) © 2026 Paulo Munari
+[PolyForm Internal Use 1.0.0](LICENSE): qualquer pessoa ou empresa pode usar e modificar, inclusive no trabalho. Não é permitido vender nem redistribuir cópias, originais ou modificadas. Sem garantia: o autor não responde por danos causados pelo uso. Resumo nos [termos de uso](https://paulomunari.com.br/termos/).
 
 ## Créditos
 
