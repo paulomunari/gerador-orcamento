@@ -11,6 +11,12 @@
 body { margin: 0; font-family: Inter, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--txt); background: var(--bg); transition: background .2s, color .2s; }
 .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; flex: none; }
 button svg { pointer-events: none; }
+/* Botão de tema: sol no claro, lua no escuro; na troca, um gira e some enquanto o outro aparece */
+.tema-ic .sol, .tema-ic .lua { transform-box: view-box; transform-origin: center; transition: transform .5s ease, opacity .5s ease; }
+.tema-ic .lua { transform: rotate(-90deg) scale(0); opacity: 0; }
+[data-tema="escuro"] .tema-ic .lua { transform: rotate(0deg) scale(1); opacity: 1; }
+.tema-ic .sol { transform: rotate(0deg) scale(1); opacity: 1; }
+[data-tema="escuro"] .tema-ic .sol { transform: rotate(90deg) scale(0); opacity: 0; }
 header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px max(20px, calc((100% - 1360px) / 2 + 20px)); background: var(--card); border-bottom: 1px solid var(--borda); }
 header h1 { font-size: 17px; margin: 0; flex: 1; display: flex; align-items: center; gap: 10px; letter-spacing: -.01em; }
 header h1 img { width: 30px; height: 30px; flex: none; }
