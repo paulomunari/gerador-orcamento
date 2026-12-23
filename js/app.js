@@ -11,13 +11,15 @@ const novoOrc = () => ({ id: uid(), num: String(cfg.prox).padStart(3, '0'), data
   cNome: '', cDoc: '', cTel: '', cEnd: '', itens: [{ d: '', u: 'un', q: 1, v: 0 }], desc: 0, descTipo: 'R$', extra: 0, obs: cfg.obsPadrao, alterado: Date.now() });
 
 let reciboAberto = null; // recibo mostrado no lugar do orçamento
-let cfg = Object.assign(padraoCfg(), JSON.parse(localStorage.getItem('orc.cfg') || '{}'));
-let hist = JSON.parse(localStorage.getItem('orc.hist') || '[]');
+const ler = k => { try { return localStorage.getItem(k); } catch { return null; } }; // o navegador pode bloquear o armazenamento
+const jaUsava = ['orc.cfg', 'orc.hist', 'orcamento'].some(ler); // antes de o app gravar qualquer coisa
+let cfg = Object.assign(padraoCfg(), JSON.parse(ler('orc.cfg') || '{}'));
+let hist = JSON.parse(ler('orc.hist') || '[]');
 let atual;
 
 // migra a versão anterior (chave única "orcamento")
 (function migra() {
-  const velho = JSON.parse(localStorage.getItem('orcamento') || 'null');
+  const velho = JSON.parse(ler('orcamento') || 'null');
   if (!velho || hist.length) return;
   const c = velho.campos || {};
   ['eNome','eDoc','eTel','eEnd','pChave','pNome','pCid'].forEach(k => { if (c[k]) cfg.campos[k] = c[k]; });
@@ -27,7 +29,7 @@ let atual;
   hist.push(o); localStorage.removeItem('orcamento');
 })();
 
-atual = hist.find(o => o.id === localStorage.getItem('orc.atual')) || hist[0];
+atual = hist.find(o => o.id === ler('orc.atual')) || hist[0];
 if (!atual) { atual = novoOrc(); hist.unshift(atual); cfg.prox++; }
 
 let timer;
@@ -40,7 +42,7 @@ function salvar() {
       localStorage.setItem('orc.hist', JSON.stringify(hist));
       localStorage.setItem('orc.atual', atual.id);
       const sv = $('salvo'); sv.classList.add('on'); clearTimeout(sv._t); sv._t = setTimeout(() => sv.classList.remove('on'), 1500);
-    } catch (e) { toast('Sem espaço para salvar. Use um logo menor ou exporte e apague orçamentos antigos.'); }
+    } catch (e) { toast(e.name === 'SecurityError' ? 'Este navegador não deixa salvar. Baixe o PDF antes de fechar.' : 'Sem espaço para salvar. Use um logo menor ou exporte e apague orçamentos antigos.'); }
   }, 250);
 }
 
@@ -569,6 +571,7 @@ $('exportar').onclick = () => {
   const blob = new Blob([JSON.stringify({ app: 'gerador-orcamento', versao: 2, cfg, hist }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `orcamentos-backup-${hojeISO()}.json`; a.click();
 };
+document.querySelectorAll('[data-exportar]').forEach(b => b.onclick = () => $('exportar').click());
 $('importar').onclick = () => $('arqImport').click();
 $('arqImport').onchange = async e => {
   try { const d = JSON.parse(await e.target.files[0].text()); if (!d.cfg || !Array.isArray(d.hist)) throw 0;
@@ -652,7 +655,30 @@ $('tutPular').onclick = fimTutorial;
 $('dlgTut').addEventListener('close', () => { if (!cfg.tutorialVisto) { cfg.tutorialVisto = true; salvar(); } });
 $('lnkTutorial').onclick = e => { e.preventDefault(); abreTutorial(); };
 $('lnkAtalhos').onclick = e => { e.preventDefault(); $('dlgAtalhos').showModal(); };
-if (!cfg.tutorialVisto && !cfg.campos.eNome && !location.search.includes('ver')) setTimeout(abreTutorial, 400);
+
+// ---------- Ajuda e novidades ----------
+// O id da última novidade vista fica numa chave própria, fora do backup: importar dados não muda o aviso.
+const NOVIDADE = $('novidades').querySelector('time').dateTime;
+function abreAjuda(soNovidades) {
+  $('dlgAjuda').classList.toggle('so-novidades', soNovidades);
+  $('tAjuda').textContent = soNovidades ? 'Novidades' : 'Ajuda';
+  $('dlgAjuda').showModal(); $('ajudaCorpo').scrollTop = 0;
+  $(soNovidades ? 'ajudaOk' : 'fechaAjuda').focus();
+  novidadeVista();
+}
+function novidadeVista() { try { localStorage.setItem('orc.novidade', NOVIDADE); } catch {} }
+$('ajudaPassos').innerHTML = PASSOS.map(([, t]) => `<li>${t}</li>`).join('');
+$('btnAjuda').onclick = () => abreAjuda(false);
+$('fechaAjuda').onclick = $('ajudaOk').onclick = () => $('dlgAjuda').close();
+$('ajudaTut').onclick = () => { $('dlgAjuda').close(); abreTutorial(); };
+$('ajudaAtalhos').onclick = () => { $('dlgAjuda').close(); $('dlgAtalhos').showModal(); };
+
+// Ao abrir: tutorial para quem chega; novidades, uma vez, para quem já usava.
+if (!jaUsava) novidadeVista();
+if (!location.search.includes('ver')) {
+  if (!cfg.tutorialVisto && !cfg.campos.eNome) setTimeout(abreTutorial, 400);
+  else if (jaUsava && ler('orc.novidade') !== NOVIDADE) setTimeout(() => { if (!document.querySelector('dialog[open]')) abreAjuda(true); }, 400);
+}
 
 // ---------- Atalhos de teclado ----------
 addEventListener('keydown', e => {

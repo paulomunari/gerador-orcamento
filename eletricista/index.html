@@ -44,6 +44,7 @@
   <button id="btnHist" title="Orçamentos salvos" aria-label="Orçamentos salvos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="txt"> Histórico</span></button>
   <button id="btnNovo" title="Novo orçamento" aria-label="Novo orçamento"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="txt"> Novo</span></button>
   <button id="btnTema" class="ico" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro"><svg class="i tema-ic" viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="lua" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button id="btnAjuda" class="ico" title="Ajuda" aria-label="Ajuda" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4M12 17.4v.1"/></svg></button>
 </header>
 
 <main class="wrap" id="wrap" data-vista="form">
@@ -62,7 +63,7 @@
         <button id="tiraLogo" class="ico logo-x" title="Remover logo" aria-label="Remover logo" hidden>✕</button>
       </div>
       <input type="file" id="eLogo" accept="image/*" hidden>
-      <div class="dica">Estes dados ficam salvos e são usados em todos os orçamentos.</div>
+      <div class="dica">Estes dados ficam salvos só neste navegador e são usados em todos os orçamentos.</div>
     </div></details>
 
     <details open data-sec="cliente"><summary>Cliente</summary><div class="corpo">
@@ -180,6 +181,7 @@
   <div class="filtros" id="filtros" role="group" aria-label="Filtrar por situação"></div>
   <div class="dica dica-hist">O cliente respondeu? Mude a situação na lista. Ele pagou? Clique em <b>Recibo</b> para registrar o valor e enviar o comprovante.</div>
   <div class="lista" id="lista"></div>
+  <div class="dlgrod aviso-dados"><span class="dica">Seus orçamentos ficam só neste navegador. Se você limpar os dados dele, eles somem.</span><button data-exportar>Baixar cópia</button></div>
 </dialog>
 
 <dialog id="dlgMsg" aria-labelledby="tMsg">
@@ -245,6 +247,38 @@
     <tr><td><kbd>Enter</kbd></td><td>Próximo campo do item; no valor, cria outro item</td></tr>
     <tr><td><kbd>?</kbd></td><td>Mostrar estes atalhos</td></tr>
   </table></div>
+</dialog>
+
+<!-- Ajuda. Novidades: a mais recente fica em cima; a data dela é o que faz a janela abrir sozinha uma vez. -->
+<dialog id="dlgAjuda" aria-labelledby="tAjuda" data-nosnippet>
+  <div class="dlgcab"><h2 id="tAjuda">Ajuda</h2><button id="fechaAjuda" class="ico" aria-label="Fechar">✕</button></div>
+  <div class="dlgcorpo ajuda" id="ajudaCorpo">
+    <section>
+      <h3>Como usar</h3>
+      <ol id="ajudaPassos"></ol>
+      <div class="acoes"><button id="ajudaTut">Ver o passo a passo</button><button id="ajudaAtalhos" class="so-desktop">Atalhos de teclado</button></div>
+    </section>
+    <section class="novidades">
+      <h3>Novidades</h3>
+      <ul id="novidades">
+        <li><time datetime="2026-12-23">23/12/2026</time>O botão "?" reúne a ajuda, as novidades, onde ficam seus dados e como relatar um problema.</li>
+        <li><time datetime="2026-12-21">21/12/2026</time>O botão de tema mostra um sol no claro e uma lua no escuro.</li>
+        <li><time datetime="2026-12-16">16/12/2026</time>Os campos de CNPJ aceitam o formato novo, com letras.</li>
+        <li><time datetime="2026-12-15">15/12/2026</time>Primeira versão: orçamento em PDF com Pix, recibos e histórico.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Onde ficam meus dados</h3>
+      <p>Orçamentos, clientes, catálogo e dados da empresa ficam salvos só neste navegador. Nada é enviado para um servidor. O orçamento só sai daqui quando você manda o PDF ou usa o WhatsApp.</p>
+      <p><b>Se você limpar os dados do navegador, tudo some.</b> Baixe uma cópia de vez em quando. Para recuperar ou levar para outro aparelho, use Importar, em Aparência e dados.</p>
+      <div class="acoes"><button data-exportar>Baixar cópia</button></div>
+    </section>
+    <section>
+      <h3>Relatar problema</h3>
+      <p>Algo não funcionou ou ficou confuso? <a href="https://paulomunari.com.br/relatar/?projeto=gerador-orcamento&amp;lang=pt" target="_blank" rel="noopener">Relatar problema</a>. Seus orçamentos não vão junto.</p>
+    </section>
+  </div>
+  <div class="dlgrod"><button id="ajudaOk" class="pri">Entendi</button></div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button id="toastAcao" hidden></button></div>

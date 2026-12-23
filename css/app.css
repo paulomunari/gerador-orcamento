@@ -92,6 +92,22 @@ input[aria-invalid=true] { border-color: #dc2626; }
 .tut h3 { margin: 0 0 6px; font-size: 18px; }
 .tut p { margin: 0; color: var(--sub); }
 #dlgAtalhos { width: min(420px, 94vw); }
+/* ajuda e novidades (a mesma janela; "so-novidades" mostra só a lista) */
+#dlgAjuda { width: min(520px, 94vw); }
+.ajuda { font-size: 14px; }
+.ajuda section + section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borda); }
+.ajuda h3 { margin: 0 0 6px; font-size: 15px; }
+.ajuda p { margin: 0 0 8px; }
+.ajuda a { color: inherit; }
+.ajuda ol { margin: 0 0 10px; padding-left: 20px; }
+.ajuda ul { margin: 0; padding: 0; list-style: none; }
+.ajuda li + li { margin-top: 6px; }
+.ajuda time { display: block; font-size: 12px; color: var(--sub); }
+#dlgAjuda:not(.so-novidades) .dlgrod, .so-novidades section:not(.novidades), .so-novidades h3 { display: none; }
+#dlgAjuda.so-novidades section { margin: 0; padding: 0; border: 0; }
+.aviso-dados { align-items: center; }
+.aviso-dados .dica { margin: 0; flex: 1; }
+.aviso-dados button { flex: none; }
 .atalhos { width: 100%; border-collapse: collapse; margin: 0; }
 .atalhos td { padding: 7px 4px; border-bottom: 1px solid var(--borda); background: none !important; }
 .atalhos td:first-child { white-space: nowrap; width: 1%; padding-right: 14px; }
@@ -246,6 +262,8 @@ button:disabled { opacity: .45; cursor: default; }
   .doc { padding: 28px; min-height: 0; }
 }
 
+@media (pointer: coarse), (max-width: 760px) { header button, .dlgcab .ico, .ajuda button { min-width: 40px; min-height: 40px; } }
+
 /* ---------- Celular ---------- */
 @media (max-width: 760px) {
   input, textarea, select { font-size: 16px; } /* evita o zoom automático do iPhone */
@@ -291,6 +309,7 @@ button:disabled { opacity: .45; cursor: default; }
   .dlgrod { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 440px) { header h1 .g1 { display: none; } }
+@media (max-width: 380px) { header { gap: 3px; } header h1 img { margin-right: 6px; } }
 @media (max-width: 380px) { .lin { grid-template-columns: 1fr; } }
 
 /* texto para buscadores e visitantes */

@@ -33,6 +33,7 @@ Crie orçamentos profissionais em PDF, com QR Code Pix, direto no navegador. Gr�
 - Funciona no celular, com abas de edição e visualização
 - Instalável como app e funciona sem internet
 - Dados salvos só no navegador, com backup em arquivo
+- Ajuda no botão "?", com novidades, onde ficam os dados e como relatar um problema
 
 ## Desenvolvimento
 
